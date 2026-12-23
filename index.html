@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 PHYSICS PRACTICAL — 2. TANGENT GALVANOMETER (டேன்ஜன்ட் கால்வனாமீட்டர்)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #0284c7;
+    --accent: #16a34a;
+    --danger: #dc2626;
+    --purple: #7c3aed;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; padding: 15px; background: #e2e8f0; color: #0f172a; line-height: 1.55; }
+  
+  .page-container {
+    max-width: 1180px; margin: 0 auto; background: var(--card);
+    padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  /* Header */
+  .doc-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white; padding: 14px 20px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .doc-header h1 { margin: 0; font-size: 1.22rem; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .team-selector {
+    background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 6px;
+    display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 0.9rem;
+  }
+  .team-selector select {
+    padding: 4px 8px; border-radius: 4px; border: none; font-weight: bold; color: #1e3a8a; cursor: pointer;
+  }
+  .hdr-btn {
+    background: #facc15; color: #000; border: none; padding: 8px 14px;
+    border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
+  }
+  .hdr-btn.viva-btn { background: #ffffff; color: #1e3a8a; }
+
+  .section-title {
+    background: #eff6ff; border-left: 5px solid var(--primary);
+    padding: 8px 14px; margin: 22px 0 12px 0; font-size: 1.08rem;
+    font-weight: bold; color: var(--primary); border-radius: 0 6px 6px 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Proper HTML Fraction CSS */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 4px; font-size: 0.95em;
+  }
+  .frac .num {
+    border-bottom: 1.5px solid #0f172a; padding: 0 5px 2px 5px; text-align: center;
+  }
+  .frac .den {
+    padding: 2px 5px 0 5px; text-align: center;
+  }
+
+  /* Concept / Why Explanation Box */
+  .concept-box {
+    background: #f0f9ff; border: 1.5px solid #38bdf8; border-left: 6px solid #0284c7;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.94rem;
+  }
+  .concept-box .tag {
+    display: inline-block; background: #0284c7; color: white; font-size: 0.76rem;
+    font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+  .concept-box.warn {
+    background: #fef2f2; border-color: #f87171; border-left-color: #dc2626; color: #7f1d1d;
+  }
+  .concept-box.warn .tag { background: #dc2626; }
+  .concept-box.success {
+    background: #f0fdf4; border-color: #4ade80; border-left-color: #16a34a; color: #14532d;
+  }
+  .concept-box.success .tag { background: #16a34a; }
+
+  /* Formula Section */
+  .formula-grid {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 15px; align-items: center;
+  }
+  @media (max-width: 768px) { .formula-grid { grid-template-columns: 1fr; } }
+  .formula-box {
+    background: #fefce8; border: 2px solid #eab308; border-radius: 8px;
+    padding: 16px; text-align: center; font-size: 1.1rem; font-weight: bold;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 10px; }
+  th, td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: center; }
+  th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  tr.unit-row th {
+    background: #e2e8f0; color: #334155; font-size: 0.84rem; padding: 4px 6px; font-weight: 700;
+  }
+  .val-cell { font-weight: bold; color: var(--primary); }
+  .partial-row { background-color: #fef9c3; }
+
+  /* Lab Workspace */
+  .lab-workspace {
+    display: grid; grid-template-columns: 270px 1fr; gap: 15px;
+    background: #f1f5f9; padding: 15px; border-radius: 10px; border: 2px solid #94a3b8;
+  }
+  @media (max-width: 900px) { .lab-workspace { grid-template-columns: 1fr; } }
+
+  .apparatus-tray {
+    background: white; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tray-title { font-weight: bold; font-size: 0.96rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  .app-row { display: flex; gap: 5px; align-items: stretch; }
+  .app-item {
+    flex: 1; padding: 9px 10px; border: 2px solid #0284c7; background: #e0f2fe; border-radius: 6px;
+    cursor: pointer; font-weight: 600; font-size: 0.84rem; text-align: left;
+    transition: 0.2s; display: flex; justify-content: space-between; align-items: center; color: #0f172a;
+  }
+  .app-item:hover { background: #bae6fd; }
+  .app-item.connected { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .plus-icon { font-size: 1.05rem; font-weight: 800; color: #0284c7; line-height: 1; }
+  .remove-btn {
+    display: none; align-items: center; justify-content: center;
+    background: #fee2e2; border: 1.5px solid #dc2626; color: #dc2626;
+    border-radius: 6px; padding: 0 9px; cursor: pointer; font-weight: bold; font-size: 0.85rem;
+  }
+  .remove-btn:hover { background: #fecaca; }
+
+  .tray-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .auto-connect-btn {
+    flex: 1; padding: 9px 8px; background: #475569; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+  .auto-connect-btn:hover { background: #334155; }
+  .disconnect-all-btn {
+    padding: 9px 12px; background: #dc2626; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+  .disconnect-all-btn:hover { background: #b91c1c; }
+
+  .circuit-stage {
+    background: #fffbeb; border: 2px solid #d97706; border-radius: 8px; padding: 14px;
+  }
+  .status-banner {
+    background: #fef08a; padding: 8px 12px; border-radius: 6px; font-weight: bold;
+    color: #854d0e; margin-bottom: 10px; font-size: 0.88rem; text-align: center;
+  }
+  .status-banner.ready { background: #dcfce7; color: #166534; }
+
+  .stage-grid {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: stretch; margin-bottom: 10px;
+  }
+  @media (max-width: 768px) { .stage-grid { grid-template-columns: 1fr; } }
+
+  .circuit-diagram-box {
+    background: #fdf2f8; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .circuit-diagram-box svg {
+    width: 100%; height: auto; max-height: 255px;
+  }
+
+  /* TG Compass Dial Simulation */
+  .tg-dial-container {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #ffffff; border: 2px solid #0284c7; border-radius: 10px; padding: 10px;
+  }
+  .compass-outer {
+    width: 215px; height: 215px; border: 4px solid #1e3a8a; border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 55%, #e0f2fe 100%);
+    position: relative; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .dial-tick {
+    position: absolute; top: 0; left: 50%; width: 1.5px; height: 100%;
+    transform-origin: center center; pointer-events: none;
+  }
+  .dial-tick::before {
+    content: ''; position: absolute; top: 2px; left: -0.75px;
+    width: 1.5px; height: 7px; background: #0369a1;
+  }
+  .dial-tick::after {
+    content: ''; position: absolute; bottom: 2px; left: -0.75px;
+    width: 1.5px; height: 7px; background: #0369a1;
+  }
+  .dial-tick.minor::before, .dial-tick.minor::after {
+    height: 4px; background: #64748b; width: 1px;
+  }
+  .dial-label {
+    position: absolute; font-size: 0.64rem; font-weight: 800; color: #0f172a;
+    transform: translate(-50%, -50%); pointer-events: none;
+  }
+  .dial-label.zero { color: #dc2626; font-size: 0.74rem; }
+  .dial-label.ninety { color: #1e3a8a; font-size: 0.72rem; }
+
+  .needle-tg {
+    width: 4px; height: 148px; background: linear-gradient(to bottom, #dc2626 50%, #1e3a8a 50%);
+    position: absolute; top: 29.5px; left: calc(50% - 2px); transform-origin: center center;
+    transform: rotate(0deg); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); border-radius: 2px; z-index: 4;
+  }
+  .compass-center {
+    width: 14px; height: 14px; background: #f59e0b; border: 2px solid white; border-radius: 50%; z-index: 6;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  .i-btn {
+    padding: 4px 9px; border: 1.5px solid #0284c7; background: #f0f9ff;
+    color: #0369a1; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 0.8rem;
+  }
+  .i-btn:hover, .i-btn.active { background: #0284c7; color: white; }
+
+  /* Controls Bar */
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    background: white; padding: 10px 14px; border-radius: 8px; margin-top: 8px; border: 1px solid #cbd5e1;
+  }
+  .btn { padding: 8px 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: white; font-size: 0.84rem; transition: 0.2s; }
+  .btn-key-off { background: var(--danger); }
+  .btn-key-on { background: var(--accent); }
+  .btn-comm { background: var(--purple); }
+  .btn-comm.rev { background: #d97706; }
+  .btn-record-1 { background: #0284c7; }
+  .btn-record-2 { background: #2563eb; }
+  .btn-del { background: #dc2626; padding: 5px 11px; font-size: 0.8rem; }
+
+  /* Calculations Grid */
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; font-size: 0.92rem;
+  }
+  .calc-card h4 { margin: 0 0 10px 0; color: var(--primary); border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+  .math-line { margin: 8px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+
+  /* Procedure Box */
+  .procedure-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 20px; font-size: 0.95rem;
+  }
+  .procedure-card ul { margin: 0; padding-left: 20px; }
+  .procedure-card li { margin-bottom: 8px; }
+  .boxed-formula {
+    display: inline-block; border: 2px solid #1e3a8a; background: #eff6ff;
+    padding: 6px 16px; border-radius: 6px; font-weight: bold; font-size: 1.1rem;
+    color: #1e3a8a; margin-top: 6px;
+  }
+
+  .final-result {
+    background: #ecfdf5; border: 2px solid #16a34a; border-radius: 8px;
+    padding: 15px 20px; margin-top: 15px; font-size: 1.05rem;
+  }
+
+  /* Viva Modal */
+  .modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 1000;
+  }
+  .modal-box {
+    background: white; padding: 22px; border-radius: 10px; max-width: 550px; width: 92%; max-height: 90vh; overflow-y: auto;
+  }
+  .viva-opt {
+    display: block; width: 100%; text-align: left; padding: 9px 12px; margin: 6px 0;
+    border: 1.5px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; font-size: 0.9rem;
+  }
+  .viva-opt:hover { background: #e0f2fe; border-color: #0284c7; }
+
+  @media print {
+    .apparatus-tray, .controls-bar, .header-actions, .concept-box, .btn-del, #currentControlBox { display: none !important; }
+    .lab-workspace { grid-template-columns: 1fr; }
+    body { background: white; padding: 0; }
+    .page-container { box-shadow: none; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+  <!-- Header -->
+  <div class="doc-header">
+    <div>
+      <h1>12 PHYSICS PRACTICAL — 3. TANGENT GALVANOMETER (டேன்ஜன்ட் கால்வனாமீட்டர்)</h1>
+    </div>
+    <div class="header-actions">
+      <div class="team-selector">
+        <label for="teamSelect">Team No:</label>
+        <select id="teamSelect" onchange="changeTeam(this.value)"></select>
+      </div>
+      <button class="hdr-btn viva-btn" onclick="openViva()">❓ Viva கேள்விகள்</button>
+      <button class="hdr-btn" onclick="window.print()">🖨️ Print / PDF</button>
+    </div>
+  </div>
+
+  <!-- 1. Formula -->
+  <div class="section-title">1. வாய்பாடு (Formula)</div>
+  <div class="concept-box">
+    <span class="tag">💡 தத்துவ விளக்கம் (Concept)</span><br>
+    டேன்ஜன்ட் கால்வனாமீட்டர் (TG) <strong>தொடுகோட்டு விதியின் (Tangent Law)</strong> அடிப்படையில் செயல்படுகிறது. 
+    புவிக்காந்தப்புலத்தின் கிடைத்தளக்கூறு <strong>B<sub>H</sub></strong> கீழ்க்கண்ட சமன்பாட்டால் கணக்கிடப்படுகிறது:
+    <strong>
+      B<sub>H</sub> = <span class="frac"><span class="num">&mu;<sub>0</sub> n k</span><span class="den">2r</span></span>
+      &nbsp;&nbsp;மற்றும் குறைப்புக் காரணி&nbsp;&nbsp;
+      k = <span class="frac"><span class="num">I</span><span class="den">tan &theta;</span></span>
+    </strong>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      புவிக்காந்தப் புலத்தின் கிடைத்தளக்கூறு<br><br>
+      <span style="font-size:1.35rem; color:#1e3a8a;">
+        B<sub>H</sub> = <span class="frac"><span class="num">&mu;<sub>0</sub> n k</span><span class="den">2r</span></span> &nbsp;டெஸ்லா
+      </span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>குறியீடு</th><th>விளக்கம்</th><th>மதிப்பு / அலகு</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>&mu;<sub>0</sub></strong></td><td>வெற்றிடத்தின் உட்புகுதிறன்</td><td>4&pi; &times; 10<sup>&minus;7</sup> H m<sup>&minus;1</sup></td></tr>
+        <tr><td><strong>n</strong></td><td>சுருளில் உள்ள சுற்றுகளின் எண்ணிக்கை</td><td>2, 5 அல்லது 50 (அலகு இல்லை)</td></tr>
+        <tr><td><strong>r</strong></td><td>கம்பிச்சுருளின் ஆரம்</td><td>m</td></tr>
+        <tr><td><strong>k</strong></td><td>TG-யின் குறைப்புக் காரணி</td><td>A</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2. Circuit Connection & Experiment -->
+  <div class="section-title">2. மின்சுற்று இணைப்பு & சோதனை (Circuit Connection & Experiment)</div>
+  <div id="stepExplanation" class="concept-box">
+    <span class="tag">📘 படி 1: மின்சுற்று இணைப்பு</span><br>
+    <span id="whyText">இடதுபுறம் உள்ள 6 கருவிகளையும் கிளிக் செய்தோ அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தியோ இணைக்கவும்.</span>
+  </div>
+
+  <div class="lab-workspace">
+    <!-- Left Apparatus Tray -->
+    <div class="apparatus-tray">
+      <div class="tray-title">🧰 கருவிகள் (Apparatus)</div>
+      <div id="trayHelperText" style="font-size:0.78rem; color:#475569;">கிளிக் செய்து இணைக்கவும் (அல்லது ❌ அழுத்தி நீக்கவும்):</div>
+      
+      <div class="app-row">
+        <button class="app-item" id="item-Bt" onclick="connectItem('Bt')"><span>1. மின்கலத்தொகுப்பு (Bt)</span><span class="plus-icon" id="chk-Bt">+</span></button>
+        <button class="remove-btn" id="rem-Bt" onclick="disconnectItem('Bt')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-K" onclick="connectItem('K')"><span>2. சாவி (K)</span><span class="plus-icon" id="chk-K">+</span></button>
+        <button class="remove-btn" id="rem-K" onclick="disconnectItem('K')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-A" onclick="connectItem('A')"><span>3. அம்மீட்டர் (A)</span><span class="plus-icon" id="chk-A">+</span></button>
+        <button class="remove-btn" id="rem-A" onclick="disconnectItem('A')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Rh" onclick="connectItem('Rh')"><span>4. மின்தடை மாற்றி (Rh)</span><span class="plus-icon" id="chk-Rh">+</span></button>
+        <button class="remove-btn" id="rem-Rh" onclick="disconnectItem('Rh')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-C" onclick="connectItem('C')"><span>5. திசைமாற்றி (C)</span><span class="plus-icon" id="chk-C">+</span></button>
+        <button class="remove-btn" id="rem-C" onclick="disconnectItem('C')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-TG" onclick="connectItem('TG')"><span>6. TG</span><span class="plus-icon" id="chk-TG">+</span></button>
+        <button class="remove-btn" id="rem-TG" onclick="disconnectItem('TG')">❌</button>
+      </div>
+
+      <div class="tray-actions">
+        <button class="auto-connect-btn" onclick="connectAll()">⚡ அனைத்தையும் இணை</button>
+        <button class="disconnect-all-btn" onclick="disconnectAll()">🔄 நீக்கு</button>
+      </div>
+    </div>
+
+    <!-- Right Stage -->
+    <div class="circuit-stage">
+      <div id="statusBanner" class="status-banner">
+        ⚠️ மின்சுற்று முழுமையடையவில்லை (0/6 இணைக்கப்பட்டுள்ளது). அனைத்து கருவிகளையும் இணைக்கவும்!
+      </div>
+
+      <div class="stage-grid">
+        <!-- Interactive Circuit Diagram -->
+        <div class="circuit-diagram-box">
+          <div style="font-weight:bold; font-size:0.86rem; color:#1e3a8a; margin-bottom:4px;">மின்சுற்றுப் படம் (Circuit Diagram)</div>
+          <svg viewBox="0 0 540 270">
+            <line x1="35" y1="60" x2="35" y2="215" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="35" y1="60" x2="105" y2="60" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="165" y1="60" x2="195" y2="60" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="255" y1="60" x2="385" y2="60" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="385" y1="60" x2="385" y2="85" stroke="#1e293b" stroke-width="2.5"/>
+
+            <line x1="35" y1="215" x2="115" y2="215" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="175" y1="215" x2="235" y2="215" stroke="#1e293b" stroke-width="2.5"/>
+            <polyline points="275,185 330,185 330,215 385,215 385,180" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+
+            <polyline points="425,132 445,132 445,60 495,60 495,105" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <polyline points="345,132 345,250 495,250 495,160" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+
+            <!-- 1. Key K -->
+            <g id="slot-K" onclick="connectItem('K')" style="cursor:pointer;">
+              <rect x="105" y="38" width="60" height="44" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-K"/>
+              <text x="135" y="64" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-K">சாவி (K)</text>
+              <g id="sym-K" style="display:none;">
+                <text x="135" y="32" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">K</text>
+                <path d="M122,45 Q114,60 122,75" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M148,45 Q156,60 148,75" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                <circle cx="135" cy="60" r="5" fill="#dc2626" id="keyDotSvg"/>
+              </g>
+            </g>
+
+            <!-- 2. Battery Bt -->
+            <g id="slot-Bt" onclick="connectItem('Bt')" style="cursor:pointer;">
+              <rect x="195" y="38" width="60" height="44" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-Bt"/>
+              <text x="225" y="64" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-Bt">மின்கலம்</text>
+              <g id="sym-Bt" style="display:none;">
+                <text x="225" y="30" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">Bt</text>
+                <text x="203" y="48" font-size="14" font-weight="bold" fill="#dc2626">+</text>
+                <text x="242" y="48" font-size="14" font-weight="bold" fill="#1e3a8a">&minus;</text>
+                <line x1="218" y1="43" x2="218" y2="77" stroke="#0f172a" stroke-width="3.5"/>
+                <line x1="232" y1="51" x2="232" y2="69" stroke="#0f172a" stroke-width="2.5"/>
+              </g>
+            </g>
+
+            <!-- 3. Ammeter A -->
+            <g id="slot-A" onclick="connectItem('A')" style="cursor:pointer;">
+              <rect x="115" y="193" width="60" height="44" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-A"/>
+              <text x="145" y="219" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-A">அம்மீட்டர்</text>
+              <g id="sym-A" style="display:none;">
+                <text x="115" y="198" font-size="14" font-weight="bold" fill="#dc2626">+</text>
+                <text x="170" y="198" font-size="14" font-weight="bold" fill="#1e3a8a">&minus;</text>
+                <circle cx="145" cy="215" r="19" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>
+                <text x="145" y="221" font-size="16" font-weight="bold" text-anchor="middle" fill="#0f172a">A</text>
+              </g>
+            </g>
+
+            <!-- 4. Rheostat Rh -->
+            <g id="slot-Rh" onclick="connectItem('Rh')" style="cursor:pointer;">
+              <rect x="235" y="182" width="80" height="52" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-Rh"/>
+              <text x="275" y="212" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-Rh">மின்தடை மாற்றி</text>
+              <g id="sym-Rh" style="display:none;">
+                <polyline points="235,215 243,205 251,225 259,205 267,225 275,205 283,225 291,205 299,225 307,215" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+                <line x1="275" y1="185" x2="275" y2="203" stroke="#0f172a" stroke-width="2.2"/>
+                <polygon points="270,198 280,198 275,205" fill="#0f172a"/>
+                <text x="275" y="246" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">Rh</text>
+              </g>
+            </g>
+
+            <!-- 5. Commutator C -->
+            <g id="slot-C" onclick="connectItem('C')" style="cursor:pointer;">
+              <rect x="335" y="82" width="100" height="100" rx="10" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-C"/>
+              <text x="385" y="136" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-C">திசைமாற்றி (C)</text>
+              <g id="sym-C" style="display:none;">
+                <circle cx="385" cy="92" r="5.5" fill="#0f172a"/>
+                <circle cx="385" cy="172" r="5.5" fill="#0f172a"/>
+                <circle cx="345" cy="132" r="5.5" fill="#0f172a"/>
+                <circle cx="425" cy="132" r="5.5" fill="#0f172a"/>
+                <text x="385" y="138" font-size="17" font-style="italic" font-weight="bold" text-anchor="middle" fill="#1e3a8a">C</text>
+                <g id="commForwardWires">
+                  <line x1="385" y1="92" x2="425" y2="132" stroke="#16a34a" stroke-width="3"/>
+                  <line x1="345" y1="132" x2="385" y2="172" stroke="#16a34a" stroke-width="3"/>
+                </g>
+                <g id="commReverseWires" style="display:none;">
+                  <line x1="385" y1="92" x2="345" y2="132" stroke="#d97706" stroke-width="3"/>
+                  <line x1="425" y1="132" x2="385" y2="172" stroke="#d97706" stroke-width="3"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- 6. TG -->
+            <g id="slot-TG" onclick="connectItem('TG')" style="cursor:pointer;">
+              <rect x="462" y="105" width="66" height="55" rx="8" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-TG"/>
+              <text x="495" y="136" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-TG">TG</text>
+              <g id="sym-TG" style="display:none;">
+                <ellipse cx="495" cy="132" rx="28" ry="22" fill="#7dd3fc" stroke="#0369a1" stroke-width="2.5"/>
+                <text x="495" y="138" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">TG</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- TG Compass Live Simulation -->
+        <div class="tg-dial-container">
+          <div style="font-weight:bold; font-size:0.86rem; color:#1e3a8a; margin-bottom:6px;">TG காந்த ஊசிப்பெட்டி (0&deg; &ndash; 90&deg;)</div>
+          <div class="compass-outer" id="compassOuter">
+            <div class="needle-tg" id="tgNeedle"></div>
+            <div class="compass-center"></div>
+          </div>
+          <div style="margin-top:8px; font-weight:bold; font-size:0.86rem; color:#334155; text-align:center;">
+            நிலை: <span id="dirLabel" style="color:#7c3aed;">நேர் திசை (&theta;₁, &theta;₂)</span><br>
+            விலகல் &theta; = <span id="liveTheta" style="color:#dc2626;">0.0</span>&deg; &nbsp;|&nbsp; tan &theta; = <span id="liveTan" style="color:#0284c7;">0.000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current & Turns Controls -->
+      <div id="currentControlBox" style="background:white; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
+          <div>
+            <strong>சுருள் சுற்றுகள் (n):</strong>
+            <select id="turnsSelect" style="padding:4px 8px; font-weight:bold; border-radius:4px; border:1px solid #0284c7;" onchange="onTurnsChange()">
+              <option value="2">2 சுற்றுகள்</option>
+              <option value="5" selected>5 சுற்றுகள்</option>
+              <option value="50">50 சுற்றுகள்</option>
+            </select>
+          </div>
+          <div>
+            <strong>மின்னோட்டம் (I):</strong> <span id="iValDisplay" style="color:#2563eb; font-weight:bold; font-size:1.05rem;">0.20</span> A
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+          <span style="font-size:0.8rem; font-weight:bold;">Rh:</span>
+          <input type="range" id="currentSlider" min="0.05" max="1.20" step="0.05" value="0.20" style="flex:1;" oninput="updateCurrent(this.value)">
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span style="font-size:0.82rem; font-weight:bold; color:#475569;">மின்னோட்டத்தை மாற்று:</span>
+          <button class="i-btn" onclick="setPresetCurrent(0.20)">0.20 A</button>
+          <button class="i-btn" onclick="setPresetCurrent(0.30)">0.30 A</button>
+          <button class="i-btn" onclick="setPresetCurrent(0.40)">0.40 A</button>
+          <button class="i-btn" onclick="setPresetCurrent(0.50)">0.50 A</button>
+          <button class="i-btn" onclick="setPresetCurrent(0.60)">0.60 A</button>
+          <button class="i-btn" onclick="setPresetCurrent(0.70)">0.70 A</button>
+        </div>
+      </div>
+
+      <!-- Controls Bar with Two-Step Recording Buttons -->
+      <div class="controls-bar" style="margin-top:0;">
+        <button id="keyBtn" class="btn btn-key-off" onclick="toggleKey()">சாவி (K): OFF</button>
+        <button id="commBtn" class="btn btn-comm" onclick="toggleCommutator()">🔁 திசைமாற்றி (C): நேர் (θ₁, θ₂)</button>
+        <button id="recordBtn" class="btn btn-record-1" onclick="recordStep()">📥 நேர் திசை (θ₁, θ₂) பதிவூ செய்</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Observation Table -->
+  <div class="section-title">
+    <span>3. அளவீட்டு அட்டவணை (<span id="recCountBadge">0/6</span> அளவீடுகள்)</span>
+    <button class="btn btn-del" onclick="clearTGTable()">🗑️ அழி</button>
+  </div>
+  
+  <div style="font-size:0.92rem; margin-bottom:8px; font-weight:bold; color:#334155;">
+    கம்பிச்சுருளின் சுற்றளவு (2&pi;r) = 50 cm = 50 &times; 10<sup>&minus;2</sup> m &nbsp;|&nbsp; 
+    கம்பிச்சுருளின் ஆரம் (r) = 7.961 &times; 10<sup>&minus;2</sup> m &nbsp;|&nbsp; 
+    சுற்றுகள் (n) = <span id="turnsValDisplay">5</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="3">வ.எண்</th>
+        <th rowspan="2">மின்னோட்டம்<br>I</th>
+        <th colspan="4">TG-யின் குறிமுள் காட்டும் விலக்கம்</th>
+        <th rowspan="2">சராசரி விலக்கம்<br>&theta;</th>
+        <th rowspan="2">tan &theta;</th>
+        <th rowspan="2">குறைப்புக் காரணி<br>k = <span class="frac"><span class="num">I</span><span class="den">tan &theta;</span></span></th>
+      </tr>
+      <tr>
+        <th>&theta;<sub>1</sub></th>
+        <th>&theta;<sub>2</sub></th>
+        <th>&theta;<sub>3</sub></th>
+        <th>&theta;<sub>4</sub></th>
+      </tr>
+      <tr class="unit-row">
+        <th>A</th>
+        <th>டிகிரி</th>
+        <th>டிகிரி</th>
+        <th>டிகிரி</th>
+        <th>டிகிரி</th>
+        <th>டிகிரி</th>
+        <th>அலகு இல்லை</th>
+        <th>A</th>
+      </tr>
+    </thead>
+    <tbody id="tgTableBody">
+      <!-- 6 rows -->
+    </tbody>
+  </table>
+
+  <!-- 4. Calculations -->
+  <div class="section-title">4. கணக்கீடுகள் (Calculations)</div>
+  <div class="calc-grid" id="individualCalcGrid"></div>
+
+  <div class="calc-grid" style="margin-top:15px;">
+    <div class="calc-card" style="background:#fefce8; border-color:#eab308;">
+      <h4>(i) சராசரி குறைப்புக் காரணி (k) கணக்கீடு:</h4>
+      <div id="meanKCalc" class="math-line">அளவீடுகளைப் பதிவு செய்தவுடன் சராசரி k இங்கே கணக்கிடப்படும்.</div>
+    </div>
+    <div class="calc-card" style="background:#eff6ff; border-color:#93c5fd;">
+      <h4>(ii) புவிக்காந்தப் புலத்தின் கிடைத்தளக்கூறு (B<sub>H</sub>):</h4>
+      <div id="bhCalc" class="math-line">சராசரி k கிடைத்தவுடன் B<sub>H</sub> கணக்கிடப்படும்.</div>
+    </div>
+  </div>
+
+  <!-- 5. Procedure -->
+  <div class="section-title">5. செய்முறை (Procedure)</div>
+  <div class="procedure-card">
+    <ul>
+      <li>TG-யின் கம்பிச்சுருளின் தளம் காந்த துருவத்தளத்தில் இருக்குமாறு சீரமைக்கப்படுகிறது.</li>
+      <li>காந்த ஊசிப்பெட்டியின் அலுமினிய குறிமுள் 0&deg;&ndash;0&deg; காட்டுமாறு வைக்கப்படுகிறது.</li>
+      <li>படத்தில் காட்டியவாறு மின்கலம், சாவி, அம்மீட்டர், மின்தடை மாற்றி, திசைமாற்றி மற்றும் TG ஆகியவை தொடரிணைப்பில் இணைக்கப்படுகின்றன.</li>
+      <li>பொருத்தமான சுற்றெண்ணிக்கை (n) தேர்ந்தெடுக்கப்பட்டு மின்சுற்று இயக்கப்படுகிறது.</li>
+      <li>மின்னோட்டத்தை மாற்றி குறிமுள் விலக்கம் 30&deg; முதல் 60&deg; இடையே அமையும்படி செய்யப்படுகிறது.</li>
+      <li>திசைமாற்றியைப் பயன்படுத்தி நேர் திசையில் (&theta;<sub>1</sub>, &theta;<sub>2</sub>) பதிந்த பிறகு, திசைமாற்றியை மாற்றி எதிர் திசையில் (&theta;<sub>3</sub>, &theta;<sub>4</sub>) பதிந்து அட்டவணை நிறைவு செய்யப்படுகிறது.</li>
+      <li>
+        குறைப்புக் காரணி k = <span class="frac"><span class="num">I</span><span class="den">tan &theta;</span></span> மற்றும் புவிக்காந்தப் புலத்தின் கிடைத்தளக்கூறு வாய்பாடு:<br>
+        <div class="boxed-formula">
+          B<sub>H</sub> = <span class="frac"><span class="num">&mu;<sub>0</sub> n k</span><span class="den">2r</span></span> &nbsp;டெஸ்லா
+        </div>
+        <br>இச்சமன்பாட்டில் &mu;<sub>0</sub>, n, k மற்றும் r பிரதியிட்டு B<sub>H</sub> கணக்கிடப்படுகிறது.
+      </li>
+    </ul>
+  </div>
+
+  <!-- 6. Result -->
+  <div class="section-title">6. முடிவு (Result)</div>
+  <div class="final-result">
+    <div>(i) டேன்ஜன்ட் கால்வனாமீட்டரின் (TG) சராசரி குறைப்புக் காரணி <strong>k = <span id="resK">____</span> A</strong></div>
+    <div style="margin-top:6px;">(ii) புவிக்காந்தப் புலத்தின் கிடைத்தளக்கூறு <strong>B<sub>H</sub> = <span id="resBh">____</span> &times; 10<sup>&minus;5</sup> டெஸ்லா</strong></div>
+  </div>
+</div>
+
+<!-- Viva Modal -->
+<div id="vivaModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#1e3a8a;">❓ வாய்வழி கேள்விகள் (TG)</h3>
+
+    <p><strong>1. TG எந்தத் தத்துவத்தின் அடிப்படையில் இயங்குகிறது?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! தொடுகோட்டு விதி அடிப்படையில் இயங்குகிறது.')">தொடுகோட்டு விதி</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">ஜூல் விதி</button>
+
+    <p style="margin-top:12px;"><strong>2. குறிமுள்ளின் விலக்கம் ஏன் 30&deg; முதல் 60&deg; வரை இருக்க வேண்டும்?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! இந்த வீச்சில் பிழை மிகக் குறைவாக இருக்கும்.')">குறைந்தபட்ச சதவீதப் பிழை பெற</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">அதிக விலகல் பெற</button>
+
+    <p style="margin-top:12px;"><strong>3. திசைமாற்றி (C) எதற்காகப் பயன்படுகிறது?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! மின்னோட்டத்தின் திசையை மாற்றி இருபுறமும் விலகல் அளக்கப் பயன்படுகிறது.')">மின்னோட்டத்தின் திசையை எதிர்மாற்ற</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">மின்னோட்டத்தை அளக்க</button>
+
+    <div id="vivaFeedback" style="margin-top:12px; font-weight:bold; padding:8px; border-radius:6px;"></div>
+    <br>
+    <button class="btn" style="background:#334155;" onclick="closeViva()">மூடு</button>
+  </div>
+</div>
+
+<script>
+  let currentTeam = 1;
+  const COIL_CIRC_CM = 50;
+  const COIL_RADIUS_M = 0.07961;
+  let TEAM_BH = 3.75e-5;
+
+  const APPARATUS_LIST = ['Bt', 'K', 'A', 'Rh', 'C', 'TG'];
+  // Open pannum pothu ellam disconnected-aa (false) irukkum
+  let connected = { Bt: false, K: false, A: false, Rh: false, C: false, TG: false };
+  let isKeyOn = false;
+  let isCommReversed = false; // false = Forward (theta1, theta2), true = Reverse (theta3, theta4)
+  let currentI = 0.20;
+  let tgReadingsData = [];
+
+  // Temporary storage for current row being recorded (theta1 & theta2 first, then theta3 & theta4)
+  let tempCurrentRow = null;
+
+  // Build TG Compass Dial with 0, 10, 20, 30, 40, 50, 60, 70, 80, 90 markings
+  function buildCompassDial() {
+    const outer = document.getElementById('compassOuter');
+    for (let deg = 0; deg < 180; deg += 5) {
+      const tick = document.createElement('div');
+      tick.className = 'dial-tick' + (deg % 10 === 0 ? '' : ' minor');
+      tick.style.transform = `rotate(${deg}deg)`;
+      outer.appendChild(tick);
+    }
+
+    const radiusPct = 38.5;
+    for (let deg = 0; deg < 360; deg += 10) {
+      let labelVal = deg <= 90 ? deg : (deg <= 180 ? 180 - deg : (deg <= 270 ? deg - 180 : 360 - deg));
+      const rad = (deg - 90) * (Math.PI / 180);
+      const x = 50 + radiusPct * Math.cos(rad);
+      const y = 50 + radiusPct * Math.sin(rad);
+
+      const lbl = document.createElement('div');
+      lbl.className = 'dial-label' + (labelVal === 0 ? ' zero' : (labelVal === 90 ? ' ninety' : ''));
+      lbl.style.left = x + '%';
+      lbl.style.top = y + '%';
+      lbl.innerText = labelVal;
+      outer.appendChild(lbl);
+    }
+  }
+  buildCompassDial();
+
+  // Populate Team Dropdown
+  const teamSelect = document.getElementById('teamSelect');
+  for (let t = 1; t <= 30; t++) {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.innerText = `Team ${t}`;
+    teamSelect.appendChild(opt);
+  }
+
+  function applyTeamParameters(t) {
+    currentTeam = parseInt(t);
+    TEAM_BH = (3.55 + ((currentTeam * 13) % 41) * 0.01) * 1e-5;
+  }
+  applyTeamParameters(1);
+
+  function changeTeam(t) {
+    applyTeamParameters(t);
+    clearTGTable();
+    updateSimulation();
+    setExplanation('', `👥 Team ${currentTeam} தேர்ந்தெடுக்கப்பட்டது`, `Team ${currentTeam}-க்கான அமைப்பு தயாராக உள்ளது. சாவியை ON செய்து சோதனையைத் தொடங்குக.`);
+  }
+
+  function setExplanation(type, tag, msg) {
+    const box = document.getElementById('stepExplanation');
+    box.className = 'concept-box' + (type ? ' ' + type : '');
+    box.innerHTML = `<span class="tag">${tag}</span><br>${msg}`;
+  }
+
+  function isAllConnected() {
+    return APPARATUS_LIST.every(k => connected[k]);
+  }
+
+  function refreshApparatusUI() {
+    const banner = document.getElementById('statusBanner');
+    const helper = document.getElementById('trayHelperText');
+    let connectedCount = 0;
+
+    APPARATUS_LIST.forEach(item => {
+      const btn = document.getElementById('item-' + item);
+      const chk = document.getElementById('chk-' + item);
+      const rem = document.getElementById('rem-' + item);
+      const box = document.getElementById('box-' + item);
+      const lbl = document.getElementById('lbl-' + item);
+      const sym = document.getElementById('sym-' + item);
+
+      if (connected[item]) {
+        connectedCount++;
+        btn.classList.add('connected');
+        chk.innerText = '✅';
+        chk.className = '';
+        rem.style.display = 'inline-flex';
+        if (box) box.style.display = 'none';
+        if (lbl) lbl.style.display = 'none';
+        if (sym) sym.style.display = 'block';
+      } else {
+        btn.classList.remove('connected');
+        chk.innerText = '+';
+        chk.className = 'plus-icon';
+        rem.style.display = 'none';
+        if (box) box.style.display = 'block';
+        if (lbl) lbl.style.display = 'block';
+        if (sym) sym.style.display = 'none';
+      }
+    });
+
+    if (connectedCount === APPARATUS_LIST.length) {
+      helper.innerText = 'அனைத்து கருவிகளும் இணைக்கப்பட்டுள்ளன:';
+      banner.className = 'status-banner ready';
+      banner.innerText = '✅ மின்சுற்று இணைக்கப்பட்டுள்ளது! சாவியை ON செய்து நேர் திசை அளவீட்டைப் பதிவு செய்க.';
+    } else {
+      helper.innerText = 'கிளிக் செய்து இணைக்கவும் (அல்லது ❌ அழுத்தி நீக்கவும்):';
+      banner.className = 'status-banner';
+      banner.innerText = `⚠️ மின்சுற்று முழுமையடையவில்லை (${connectedCount}/6 இணைக்கப்பட்டுள்ளது). அனைத்து கருவிகளையும் இணைக்கவும்!`;
+    }
+  }
+
+  function connectItem(item) {
+    if (!connected[item]) {
+      connected[item] = true;
+      refreshApparatusUI();
+      if (isAllConnected()) {
+        setExplanation('success', '✅ மின்சுற்று இணைப்பு முடிந்தது', 'அனைத்து 6 கருவிகளும் இணைக்கப்பட்டுவிட்டன. இப்போது <strong>சாவி (K)</strong>-ஐ ON செய்யவும்.');
+      } else {
+        setExplanation('', '🔌 கருவி இணைக்கப்பட்டது', 'மீதமுள்ள கருவிகளையும் இணைக்கவும் அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தவும்.');
+      }
+    }
+  }
+
+  function disconnectItem(item) {
+    if (connected[item]) {
+      connected[item] = false;
+      if (isKeyOn) {
+        isKeyOn = false;
+        const btn = document.getElementById('keyBtn');
+        const dot = document.getElementById('keyDotSvg');
+        btn.innerText = 'சாவி (K): OFF';
+        btn.className = 'btn btn-key-off';
+        if (dot) dot.setAttribute('fill', '#dc2626');
+      }
+      refreshApparatusUI();
+      updateSimulation();
+      setExplanation('warn', '⚠️ கருவி துண்டிக்கப்பட்டது', 'மின்சுற்று துண்டிக்கப்பட்டுள்ளதால் சாவி OFF செய்யப்பட்டது. கருவியை மீண்டும் இணைக்கவும்.');
+    }
+  }
+
+  function connectAll() {
+    APPARATUS_LIST.forEach(item => { connected[item] = true; });
+    refreshApparatusUI();
+    setExplanation('success', '⚡ அனைத்து கருவிகளும் இணைக்கப்பட்டன', 'மின்சுற்று தயாராக உள்ளது. <strong>சாவி (K)</strong>-ஐ ON செய்து சோதனையைத் தொடங்குக.');
+  }
+
+  function disconnectAll() {
+    APPARATUS_LIST.forEach(item => { connected[item] = false; });
+    if (isKeyOn) {
+      isKeyOn = false;
+      const btn = document.getElementById('keyBtn');
+      const dot = document.getElementById('keyDotSvg');
+      btn.innerText = 'சாவி (K): OFF';
+      btn.className = 'btn btn-key-off';
+      if (dot) dot.setAttribute('fill', '#dc2626');
+    }
+    refreshApparatusUI();
+    updateSimulation();
+    setExplanation('warn', '🔄 அனைத்து கருவிகளும் நீக்கப்பட்டன', 'இடதுபுறம் உள்ள கருவிகளை ஒவ்வொன்றாக கிளிக் செய்தோ அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தியோ இணைக்கவும்.');
+  }
+
+  function setCommutatorUI(reversed) {
+    isCommReversed = reversed;
+    const commBtn = document.getElementById('commBtn');
+    const dirLabel = document.getElementById('dirLabel');
+    const fwdWires = document.getElementById('commForwardWires');
+    const revWires = document.getElementById('commReverseWires');
+    const recordBtn = document.getElementById('recordBtn');
+
+    if (!isCommReversed) {
+      commBtn.innerHTML = '🔁 திசைமாற்றி (C): நேர் (θ₁, θ₂)';
+      commBtn.classList.remove('rev');
+      dirLabel.innerHTML = 'நேர் திசை (&theta;₁, &theta;₂)';
+      dirLabel.style.color = '#7c3aed';
+      fwdWires.style.display = 'block';
+      revWires.style.display = 'none';
+
+      recordBtn.innerHTML = '📥 நேர் திசை (θ₁, θ₂) பதிவூ செய்';
+      recordBtn.className = 'btn btn-record-1';
+    } else {
+      commBtn.innerHTML = '🔁 திசைமாற்றி (C): எதிர் (θ₃, θ₄)';
+      commBtn.classList.add('rev');
+      dirLabel.innerHTML = 'எதிர் திசை (&theta;₃, &theta;₄)';
+      dirLabel.style.color = '#d97706';
+      fwdWires.style.display = 'none';
+      revWires.style.display = 'block';
+
+      recordBtn.innerHTML = '📥 எதிர் திசை (θ₃, θ₄) பதிவூ செய்';
+      recordBtn.className = 'btn btn-record-2';
+    }
+  }
+
+  function toggleKey() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ மின்சுற்று முழுமையடையவில்லை', 'முதலில் அனைத்து 6 கருவிகளையும் இணைத்த பிறகு சாவியை (K) ON செய்யவும்!');
+      return;
+    }
+
+    isKeyOn = !isKeyOn;
+    const btn = document.getElementById('keyBtn');
+    const dot = document.getElementById('keyDotSvg');
+    if (isKeyOn) {
+      btn.innerText = 'சாவி (K): ON';
+      btn.className = 'btn btn-key-on';
+      if (dot) dot.setAttribute('fill', '#16a34a');
+      setExplanation('success', '✅ சாவி ON செய்யப்பட்டது', 'இப்போது மின்னோட்டத்தை (I) மாற்றி <strong>நேர் திசை (θ₁, θ₂) பதிவூ செய்</strong> பட்டனை அழுத்தவும்.');
+    } else {
+      btn.innerText = 'சாவி (K): OFF';
+      btn.className = 'btn btn-key-off';
+      if (dot) dot.setAttribute('fill', '#dc2626');
+      setExplanation('warn', '⚠️ சாவி OFF-ல் உள்ளது', 'சோதனையைத் தொடர சாவியை (K) ON செய்யவும்.');
+    }
+    updateSimulation();
+  }
+
+  // Commutator Toggle Button - User MUST press this to switch direction
+  function toggleCommutator() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ மின்சுற்று முழுமையடையவில்லை', 'முதலில் அனைத்து கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    if (!isKeyOn) {
+      setExplanation('warn', '⚠️ சாவி OFF-ல் உள்ளது', 'சாவியை ON செய்த பிறகு திசைமாற்றியை மாற்றவும்.');
+      return;
+    }
+
+    if (!isCommReversed) {
+      if (!tempCurrentRow || tempCurrentRow.t1 === null) {
+        setExplanation('warn', '⚠️ முதலில் நேர் திசை பதிவு செய்க', 'முதலில் நேர் திசை (θ₁, θ₂) அளவீட்டைப் பதிவு செய்த பிறகு திசைமாற்றி (C)-ஐ அழுத்தவும்!');
+        return;
+      }
+      setCommutatorUI(true);
+      setExplanation('', '🔁 திசைமாற்றி மாற்றப்பட்டது: எதிர் திசை (θ₃, θ₄)', 'மின்னோட்ட திசை எதிர்மாற்றப்பட்டுள்ளது. இப்போது <strong>எதிர் திசை (θ₃, θ₄) பதிவூ செய்</strong> பட்டனை அழுத்தினால் θ₃, θ₄ அட்டவணையில் பதிவாகும்.');
+    } else {
+      if (tempCurrentRow && tempCurrentRow.t1 !== null) {
+        setExplanation('warn', '⚠️ எதிர் திசை நிலுவையில் உள்ளது', `I = ${tempCurrentRow.i} A-க்கான θ₃, θ₄ மதிப்புகளை முதலில் பதிவு செய்யவும்.`);
+        return;
+      }
+      setCommutatorUI(false);
+      setExplanation('', '🔁 திசைமாற்றி: நேர் திசை (θ₁, θ₂)', 'மின்னோட்டம் நேர் திசையில் பாய்கிறது. குறிமுள் காட்டும் θ₁, θ₂ மதிப்புகளைப் பதிவு செய்ய <strong>நேர் திசை பதிவூ செய்</strong> பட்டனை அழுத்தவும்.');
+    }
+    updateSimulation();
+  }
+
+  function onTurnsChange() {
+    const n = parseInt(document.getElementById('turnsSelect').value);
+    document.getElementById('turnsValDisplay').innerText = n;
+    clearTGTable();
+    if (n === 50) {
+      setPresetCurrent(0.05);
+    } else if (n === 5) {
+      setPresetCurrent(0.40);
+    } else {
+      setPresetCurrent(0.80);
+    }
+  }
+
+  function setPresetCurrent(val) {
+    if (tempCurrentRow && tempCurrentRow.t1 !== null) {
+      setExplanation('warn', '⚠️ அளவீடு முழுமையடையவில்லை', `முதலில் I = ${tempCurrentRow.i} A-க்கான எதிர் திசை (θ₃, θ₄) அளவீட்டைப் பதிவு செய்து முடிக்கவும்!`);
+      return;
+    }
+    document.getElementById('currentSlider').value = val;
+    updateCurrent(val);
+  }
+
+  function updateCurrent(val) {
+    if (tempCurrentRow && tempCurrentRow.t1 !== null) {
+      document.getElementById('currentSlider').value = tempCurrentRow.i;
+      setExplanation('warn', '⚠️ மின்னோட்டத்தை மாற்றாதீர்கள்', `முதலில் I = ${tempCurrentRow.i} A-க்கான திசைமாற்றியை மாற்றி θ₃, θ₄ மதிப்புகளைப் பதிவு செய்யவும்!`);
+      return;
+    }
+    currentI = parseFloat(val);
+    document.getElementById('iValDisplay').innerText = currentI.toFixed(2);
+    updateSimulation();
+  }
+
+  function updateSimulation() {
+    const needle = document.getElementById('tgNeedle');
+    const liveTheta = document.getElementById('liveTheta');
+    const liveTan = document.getElementById('liveTan');
+
+    if (!isKeyOn || !isAllConnected()) {
+      needle.style.transform = 'rotate(0deg)';
+      liveTheta.innerText = '0.0';
+      liveTan.innerText = '0.000';
+      return;
+    }
+
+    const n = parseInt(document.getElementById('turnsSelect').value);
+    const mu0 = 4 * Math.PI * 1e-7;
+    const trueK = (2 * COIL_RADIUS_M * TEAM_BH) / (mu0 * n);
+    const tanTheta = currentI / trueK;
+    const thetaDeg = Math.atan(tanTheta) * (180 / Math.PI);
+
+    const displayAngle = isCommReversed ? -thetaDeg : thetaDeg;
+    needle.style.transform = `rotate(${displayAngle}deg)`;
+    liveTheta.innerText = thetaDeg.toFixed(1);
+    liveTan.innerText = Math.tan(thetaDeg * Math.PI / 180).toFixed(3);
+  }
+
+  function recordStep() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ மின்சுற்று முழுமையடையவில்லை', 'முதலில் அனைத்து கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    if (!isKeyOn) {
+      setExplanation('warn', '⚠️ சாவி OFF-ல் உள்ளது', 'சாவியை ON செய்த பிறகு அளவீட்டைப் பதிவு செய்யவும்.');
+      return;
+    }
+
+    if (tgReadingsData.length >= 6) {
+      setExplanation('warn', '⚠️ 6 அளவீடுகள் முடிந்துவிட்டன', 'ஏற்கனவே 6 அளவீடுகள் பதிவு செய்யப்பட்டுள்ளன.');
+      return;
+    }
+
+    const baseTheta = parseFloat(document.getElementById('liveTheta').innerText);
+    const offset = ((currentTeam + tgReadingsData.length) % 3) * 0.2;
+
+    if (!isCommReversed) {
+      if (tempCurrentRow && tempCurrentRow.t1 !== null) {
+        setExplanation('warn', '⚠️ ஏற்கனவே θ₁, θ₂ பதிவாகிவிட்டது', 'இப்போது <strong>திசைமாற்றி (C)</strong> பொத்தானை அழுத்தி எதிர் திசைக்கு மாற்றவும்!');
+        return;
+      }
+
+      if (tgReadingsData.some(row => row.i === currentI.toFixed(2))) {
+        setExplanation('warn', '⚠️ அதே மின்னோட்டம்!', `I = ${currentI.toFixed(2)} A ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. மின்னோட்டத்தை மாற்றுக.`);
+        return;
+      }
+
+      const t1 = parseFloat((baseTheta + 0.3 - offset).toFixed(1));
+      const t2 = parseFloat((baseTheta - 0.2 + offset).toFixed(1));
+
+      tempCurrentRow = {
+        i: currentI.toFixed(2),
+        t1: t1.toFixed(1),
+        t2: t2.toFixed(1),
+        t3: null,
+        t4: null
+      };
+
+      renderTGTable();
+
+      if (baseTheta < 25 || baseTheta > 65) {
+        setExplanation('warn', '✅ θ₁, θ₂ பதிவானது (குறிப்பு: விலகல் 30°–60° சிறந்தது)', `அட்டவணையில் θ₁ = ${tempCurrentRow.t1}°, θ₂ = ${tempCurrentRow.t2}° பதிவாகிவிட்டது. இப்போது <strong>திசைமாற்றி (C)</strong> பொத்தானை அழுத்தவும்.`);
+      } else {
+        setExplanation('success', '✅ நேர் திசை (θ₁, θ₂) அட்டவணையில் பதிவானது!', `θ₁ = ${tempCurrentRow.t1}°, θ₂ = ${tempCurrentRow.t2}° அட்டவணையில் சேர்க்கப்பட்டது. அடுத்ததாக <strong>திசைமாற்றி (C)</strong> பொத்தானை அழுத்தவும்.`);
+      }
+
+    } else {
+      if (!tempCurrentRow || tempCurrentRow.t1 === null) {
+        setExplanation('warn', '⚠️ முதலில் நேர் திசை பதிவு செய்க', 'முதலில் நேர் திசை (θ₁, θ₂) அளவீட்டைப் பதிவு செய்யவும்.');
+        return;
+      }
+
+      const t3 = parseFloat((baseTheta + 0.1 + offset).toFixed(1));
+      const t4 = parseFloat((baseTheta - 0.4 - offset).toFixed(1));
+
+      tempCurrentRow.t3 = t3.toFixed(1);
+      tempCurrentRow.t4 = t4.toFixed(1);
+
+      const meanTheta = parseFloat(((parseFloat(tempCurrentRow.t1) + parseFloat(tempCurrentRow.t2) + parseFloat(tempCurrentRow.t3) + parseFloat(tempCurrentRow.t4)) / 4).toFixed(2));
+      const tanVal = Math.tan(meanTheta * Math.PI / 180);
+      const kVal = parseFloat(tempCurrentRow.i) / tanVal;
+
+      tgReadingsData.push({
+        i: tempCurrentRow.i,
+        t1: tempCurrentRow.t1,
+        t2: tempCurrentRow.t2,
+        t3: tempCurrentRow.t3,
+        t4: tempCurrentRow.t4,
+        meanTheta: meanTheta.toFixed(2),
+        tanTheta: tanVal.toFixed(3),
+        k: kVal.toFixed(4)
+      });
+
+      const recordedI = tempCurrentRow.i;
+      tempCurrentRow = null;
+
+      setCommutatorUI(false);
+      updateSimulation();
+
+      setExplanation('success', `✅ அளவீடு ${tgReadingsData.length}/6 முழுமையாகப் பதிவானது!`, `மின்னோட்டம் I = ${recordedI} A-க்கான θ₃, θ₄ பதிவாகி கணக்கீடு முடிந்தது. அடுத்த மின்னோட்டத்திற்கு மாற்றுக.`);
+
+      document.getElementById('recCountBadge').innerText = `${tgReadingsData.length}/6`;
+      renderTGTable();
+      updateCalculations();
+    }
+  }
+
+  function clearTGTable() {
+    tgReadingsData = [];
+    tempCurrentRow = null;
+    setCommutatorUI(false);
+    updateSimulation();
+    document.getElementById('recCountBadge').innerText = '0/6';
+    renderTGTable();
+    updateCalculations();
+  }
+
+  function renderTGTable() {
+    const tbody = document.getElementById('tgTableBody');
+    tbody.innerHTML = '';
+
+    for (let idx = 0; idx < 6; idx++) {
+      const row = tgReadingsData[idx];
+      const tr = document.createElement('tr');
+      if (row) {
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${row.i}</td>
+          <td>${row.t1}</td>
+          <td>${row.t2}</td>
+          <td>${row.t3}</td>
+          <td>${row.t4}</td>
+          <td class="val-cell">${row.meanTheta}</td>
+          <td>${row.tanTheta}</td>
+          <td class="val-cell">${row.k}</td>
+        `;
+      } else if (idx === tgReadingsData.length && tempCurrentRow !== null) {
+        tr.className = 'partial-row';
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${tempCurrentRow.i}</strong></td>
+          <td class="val-cell">${tempCurrentRow.t1}</td>
+          <td class="val-cell">${tempCurrentRow.t2}</td>
+          <td style="color:#d97706;">...</td>
+          <td style="color:#d97706;">...</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+        `;
+      } else {
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+        `;
+      }
+      tbody.appendChild(tr);
+    }
+  }
+
+  function updateCalculations() {
+    const indGrid = document.getElementById('individualCalcGrid');
+    const meanKDiv = document.getElementById('meanKCalc');
+    const bhDiv = document.getElementById('bhCalc');
+    const resK = document.getElementById('resK');
+    const resBh = document.getElementById('resBh');
+
+    indGrid.innerHTML = '';
+    const romans = ['(i)', '(ii)', '(iii)', '(iv)', '(v)', '(vi)'];
+
+    for (let idx = 0; idx < 6; idx++) {
+      const row = tgReadingsData[idx];
+      const card = document.createElement('div');
+      card.className = 'calc-card';
+      if (row) {
+        card.innerHTML = `
+          <h4>${romans[idx]} I = ${row.i} A</h4>
+          <div class="math-line">
+            &theta; = <span class="frac"><span class="num">${row.t1} + ${row.t2} + ${row.t3} + ${row.t4}</span><span class="den">4</span></span> = <strong>${row.meanTheta}&deg;</strong>
+          </div>
+          <div class="math-line">
+            k = <span class="frac"><span class="num">I</span><span class="den">tan &theta;</span></span> = 
+            <span class="frac"><span class="num">${row.i}</span><span class="den">tan(${row.meanTheta}&deg;)</span></span> = 
+            <span class="frac"><span class="num">${row.i}</span><span class="den">${row.tanTheta}</span></span> = 
+            <strong style="color:#1e3a8a;">${row.k} A</strong>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <h4>${romans[idx]} அளவீடு ${idx + 1}</h4>
+          <div class="math-line">&theta; = <span class="frac"><span class="num">&theta;₁ + &theta;₂ + &theta;₃ + &theta;₄</span><span class="den">4</span></span> = ____&deg;</div>
+          <div class="math-line">k = <span class="frac"><span class="num">I</span><span class="den">tan &theta;</span></span> = ____ A</div>
+        `;
+      }
+      indGrid.appendChild(card);
+    }
+
+    if (tgReadingsData.length > 0) {
+      let sumK = tgReadingsData.reduce((acc, curr) => acc + parseFloat(curr.k), 0);
+      let meanK = sumK / tgReadingsData.length;
+      const kSumStr = tgReadingsData.map(r => r.k).join(' + ');
+
+      const n = parseInt(document.getElementById('turnsSelect').value);
+      const mu0 = 4 * Math.PI * 1e-7;
+      const BH = (mu0 * n * meanK) / (2 * COIL_RADIUS_M);
+      const bhTimes10PowMinus5 = BH * 1e5;
+
+      meanKDiv.innerHTML = `
+        சராசரி k = <span class="frac"><span class="num">${kSumStr}</span><span class="den">${tgReadingsData.length}</span></span> = 
+        <span class="frac"><span class="num">${sumK.toFixed(4)}</span><span class="den">${tgReadingsData.length}</span></span> = 
+        <strong style="color:#1e3a8a; font-size:1.05rem;">${meanK.toFixed(4)} A</strong>
+      `;
+
+      bhDiv.innerHTML = `
+        B<sub>H</sub> = <span class="frac"><span class="num">&mu;<sub>0</sub> n k</span><span class="den">2r</span></span> = 
+        <span class="frac"><span class="num">4 &times; 3.14 &times; 10<sup>&minus;7</sup> &times; ${n} &times; ${meanK.toFixed(4)}</span><span class="den">2 &times; 7.961 &times; 10<sup>&minus;2</sup></span></span> = 
+        <strong style="color:#15803d; font-size:1.08rem;">${bhTimes10PowMinus5.toFixed(2)} &times; 10<sup>&minus;5</sup> டெஸ்லா</strong>
+      `;
+
+      resK.innerText = meanK.toFixed(4);
+      resBh.innerText = bhTimes10PowMinus5.toFixed(2);
+    } else {
+      meanKDiv.innerHTML = `சராசரி k = <span class="frac"><span class="num">k₁ + k₂ + k₃ + k₄ + k₅ + k₆</span><span class="den">6</span></span> = ____ A`;
+      bhDiv.innerHTML = `B<sub>H</sub> = <span class="frac"><span class="num">&mu;<sub>0</sub> n k</span><span class="den">2r</span></span> = ____ &times; 10<sup>&minus;5</sup> டெஸ்லா`;
+      resK.innerText = '____';
+      resBh.innerText = '____';
+    }
+  }
+
+  function openViva() { document.getElementById('vivaModal').style.display = 'flex'; }
+  function closeViva() { document.getElementById('vivaModal').style.display = 'none'; }
+  function checkViva(btn, isCorrect, explanation) {
+    const fb = document.getElementById('vivaFeedback');
+    if (isCorrect) {
+      btn.style.background = '#dcfce7';
+      btn.style.borderColor = '#16a34a';
+      fb.style.background = '#f0fdf4';
+      fb.style.color = '#15803d';
+      fb.innerText = '✅ ' + explanation;
+    } else {
+      btn.style.background = '#fee2e2';
+      btn.style.borderColor = '#dc2626';
+      fb.style.background = '#fef2f2';
+      fb.style.color = '#b91c1c';
+      fb.innerText = '❌ ' + explanation;
+    }
+  }
+
+  // Initial render (starts disconnected with '+' icons just like 1st pic)
+  refreshApparatusUI();
+  renderTGTable();
+  updateCalculations();
+</script>
+</body>
+</html>
